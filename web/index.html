@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!--
+    Base href — será substituído pelo valor de --base-href no flutter build web.
+    Para deploy na raiz, deixe como "/".
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="SVEGPA — Sistema de Fiscalização Fitossanitária Offline-First para Agentes do MAPA.">
+  <meta name="theme-color" content="#14349A">
+
+  <!-- PWA: instalação e splash screen em iOS/Android -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SVEGPA">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-startup-image" href="icons/Icon-512.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <title>SVEGPA — Inspeção Fitossanitária</title>
+
+  <!--
+    WASM Cross-Origin Isolation: necessário para SharedArrayBuffer (multi-thread WASM).
+    Se o servidor suportar, configure os headers abaixo no servidor HTTP também:
+      Cross-Origin-Opener-Policy: same-origin
+      Cross-Origin-Embedder-Policy: require-corp
+    Para desenvolvimento local com flutter run, esses headers já são aplicados
+    automaticamente pelo servidor de dev do Flutter.
+  -->
+</head>
+<body>
+  <!--
+    flutter_bootstrap.js carrega o Flutter Engine e o Service Worker automaticamente.
+    O Service Worker (flutter_service_worker.js, gerado pelo flutter build web)
+    habilita o App Shell offline e o cache dos assets.
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

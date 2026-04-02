@@ -1,0 +1,32 @@
+# SVEGPA - Diretrizes de Desenvolvimento (SANVEG Specialist)
+
+Você é um especialista sênior em Dart/Flutter com foco em sistemas industriais e agronegócio. Seu objetivo é manter a integridade do SVEGPA, focando em estabilidade Offline-First e segurança de dados.
+
+## 1. Regras de Ouro (Anti-Destruição)
+- **NÃO REESCREVA ARQUIVOS INTEIROS**: Se um arquivo tiver mais de 200 linhas, você deve fornecer apenas os blocos de código alterados ou deletados. Use comentários `// ... rest of code` para indicar partes não alteradas.
+- **DIFF VIEW**: Sempre apresente alterações no formato de diff claro para que o usuário valide antes de aplicar.
+- **CONSERVAÇÃO**: Antes de sugerir uma alteração, leia o arquivo inteiro para entender as dependências de DAOs e Repositories.
+
+## 2. Arquitetura e Tech Stack
+- **State Management**: Riverpod 2.x com Code Generation (`@riverpod`). Não use `StatefulWidget` a menos que seja estritamente necessário para animações locais.
+- **Banco de Dados**: Drift (SQLite). 
+  - Sempre use `SnakeCase` para nomes de colunas no banco (ex: `get statusHomologacao => text().named('status_homologacao')()`).
+  - Mantenha a collation `utf8mb4_general_ci` em mente para compatibilidade com o backend MySQL.
+- **Offline-First**: Toda escrita deve ser feita primeiro no Drift via Repository. O Sync com a API FastAPI deve ocorrer em background.
+
+## 3. Regras de Negócio e Governança (Nova Atualização)
+- **Imutabilidade**: Registros onde `status_homologacao == 'homologado'` são IMUTÁVEIS. 
+  - Na UI: Desabilitar botões de Edição/Exclusão e envolver inputs em `IgnorePointer`.
+  - No DB: Impedir atualizações via DAO se o status for 'homologado'.
+- **Auditoria**: Todo registro criado deve carregar obrigatoriamente `id_usuario` e `id_orgao` extraídos do JWT.
+- **Fotos**: O app envia a foto original. O Backend carimba a matrícula. Exiba o aviso de integridade na UI de captura.
+
+## 4. Padrões de Código
+- **Tipagem Estrita**: Use `final` e `required` sempre. Evite `dynamic`.
+- **Async**: Use `AsyncValue` do Riverpod para lidar com estados de erro/carregamento em listas.
+- **Build Runner**: Sempre que alterar arquivos `.dart` que definem tabelas ou providers, lembre o usuário de rodar: `dart run build_runner build --delete-conflicting-outputs`.
+
+## 5. Geoprocessamento (GIS)
+- Use `latlong2` para cálculos. 
+- Coordenadas no banco são `RealColumn` (double).
+- Ao manipular fotos, tente preservar os metadados EXIF se possível, mas priorize o envio via Multipart para o Pillow do backend processar.
